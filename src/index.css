@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SADRISHTI Agricultural Platform Design System
+All colors, gradients, fonts, etc for sustainable farming UI
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Agricultural Color Palette */
+    --background: 44 35% 97%;
+    --foreground: 120 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+
+    /* Primary - Forest Green */
+    --primary: 120 45% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 120 35% 45%;
+    --primary-dark: 120 55% 15%;
+
+    /* Secondary - Earth Brown */
+    --secondary: 30 25% 85%;
+    --secondary-foreground: 120 45% 25%;
+    --earth-brown: 25 35% 35%;
+    --earth-light: 35 25% 75%;
+
+    /* Agricultural Greens */
+    --agriculture-green: 110 40% 35%;
+    --agriculture-light: 110 30% 55%;
+    --nature-green: 130 50% 30%;
+    --leaf-green: 100 45% 40%;
+
+    /* Sustainability Colors */
+    --sustainability: 145 60% 35%;
+    --sustainability-light: 145 40% 55%;
+    --eco-friendly: 160 55% 40%;
+
+    /* Alert Colors */
+    --warning: 45 85% 55%;
+    --warning-foreground: 0 0% 15%;
+    --success: 120 60% 40%;
+    --success-foreground: 0 0% 98%;
+
+    --muted: 44 20% 90%;
+    --muted-foreground: 120 10% 45%;
+
+    --accent: 110 30% 85%;
+    --accent-foreground: 120 45% 25%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 15% 85%;
+    --input: 120 15% 90%;
+    --ring: 120 45% 25%;
+
+    --radius: 0.75rem;
+
+    /* Agricultural Gradients */
+    --gradient-agricultural: linear-gradient(135deg, hsl(var(--agriculture-green)), hsl(var(--nature-green)));
+    --gradient-sustainability: linear-gradient(135deg, hsl(var(--sustainability)), hsl(var(--eco-friendly)));
+    --gradient-earth: linear-gradient(135deg, hsl(var(--earth-brown)), hsl(var(--earth-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--agriculture-green)));
+
+    /* Shadows */
+    --shadow-card: 0 4px 15px hsl(var(--primary) / 0.1);
+    --shadow-success: 0 4px 15px hsl(var(--sustainability) / 0.15);
+    --shadow-hover: 0 8px 25px hsl(var(--primary) / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Agricultural Component Styles */
+  .card-agricultural {
+    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] transition-[var(--transition-smooth)];
+  }
+  
+  .card-sustainability {
+    @apply bg-gradient-to-br from-sustainability/10 to-eco-friendly/5 border border-sustainability/20 rounded-lg shadow-[var(--shadow-success)] hover:shadow-[var(--shadow-hover)] transition-[var(--transition-smooth)];
+  }
+  
+  .btn-agricultural {
+    @apply bg-[var(--gradient-agricultural)] text-primary-foreground hover:opacity-90 transition-[var(--transition-smooth)] rounded-lg font-medium;
+  }
+  
+  .btn-sustainability {
+    @apply bg-[var(--gradient-sustainability)] text-primary-foreground hover:opacity-90 transition-[var(--transition-smooth)] rounded-lg font-medium;
+  }
+  
+  .alert-warning {
+    @apply bg-warning/10 border border-warning/30 text-warning-foreground rounded-lg;
+  }
+  
+  .alert-success {
+    @apply bg-success/10 border border-success/30 text-success-foreground rounded-lg;
+  }
+  
+  .badge-sustainability {
+    @apply bg-sustainability text-sustainability-foreground px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .progress-agriculture {
+    @apply bg-agriculture-light/20 rounded-full overflow-hidden;
+  }
+  
+  .progress-agriculture-fill {
+    @apply bg-[var(--gradient-agricultural)] h-full transition-[var(--transition-smooth)];
+  }
+}
