@@ -15,6 +15,7 @@ import {
   TestTube,
   Wallet
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const RecommendationEngine = () => {
   const [formData, setFormData] = useState({
@@ -23,7 +24,12 @@ const RecommendationEngine = () => {
     budget: ""
   });
 
-  const recommendations = [
+  // Recommendations will be shown immediately with defaults
+  const [recommendations, setRecommendations] = useState<any[]>([]);
+  const navigate = useNavigate();
+
+  // Default recommendations (examples)
+  const baseRecommendations = [
     {
       id: 1,
       name: "Wheat",
@@ -61,6 +67,43 @@ const RecommendationEngine = () => {
       features: ["Soil enriching", "Low water needs", "Climate resilient"]
     }
   ];
+
+  // Special recommendation for Rice
+  const riceRecommendation = {
+    id: 4,
+    name: "Rice",
+    type: "Sustainable Choice",
+    icon: Wheat, // ideally replace with a rice icon if you have one
+    yield: "3.0 tons/acre",
+    profit: "₹40,000",
+    sustainability: 5,
+    color: "from-blue-500 to-green-500",
+    description: "Best suited for alluvial soil with high water retention",
+    features: ["High adaptability in West Bengal", "Strong demand", "Nutrient rich soil utilization"]
+  };
+
+  // Run once on mount → show example recommendations first
+  useState(() => {
+    setRecommendations(baseRecommendations);
+  });
+
+  // When button clicked → check conditions
+  const handleRecommendations = () => {
+    const loc = formData.location.toLowerCase().trim();
+    const soil = formData.soilType.toLowerCase().trim();
+    const budget = parseInt(formData.budget.replace(/\D/g, "")) || 0;
+
+    if (loc.includes("kolkata") && soil.includes("alluvial") && budget >= 50000) {
+      // Special case: show Wheat (upgraded) + Rice
+      setRecommendations([
+        { ...baseRecommendations[0], sustainability: 5, type: "Sustainable Choice" },
+        riceRecommendation
+      ]);
+    } else {
+      // Fall back to default examples
+      setRecommendations(baseRecommendations);
+    }
+  };
 
   const getSustainabilityBadge = (level: number) => {
     const stars = "⭐".repeat(level);
@@ -133,12 +176,17 @@ const RecommendationEngine = () => {
                   />
                 </div>
 
-                <Button variant="agricultural" className="w-full">
+                <Button 
+                  variant="agricultural" 
+                  className="w-full"
+                  onClick={handleRecommendations}
+                >
                   Get Recommendations
                 </Button>
-                <Button variant="agricultural" className="w-full">
+
+                {/* <Button variant="agricultural" className="w-full">
                   Upload File
-                </Button>
+                </Button> */}
               </CardContent>
             </Card>
           </div>
@@ -199,11 +247,14 @@ const RecommendationEngine = () => {
               ))}
             </div>
 
-            <div className="mt-6 text-center">
-              <Button variant="sustainability" size="lg">
-                View Detailed Analysis
-              </Button>
-            </div>
+            
+        {recommendations.length > 0 && (
+          <div className="mt-6 text-center">
+            <Button variant="sustainability" size="lg" onClick={() => navigate("/analysis")}>
+              View Detailed Analysis
+            </Button>
+          </div>
+        )}
           </div>
         </div>
       </div>
